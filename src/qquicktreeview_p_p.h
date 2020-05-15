@@ -74,4 +74,6 @@ public:
     QQuickTreeViewStyleHints m_styleHints;
 };
 
+QT_END_NAMESPACE
+
 #endif // QQUICKTREEVIEW_P_P_H
