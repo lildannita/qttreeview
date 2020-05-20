@@ -6,3 +6,6 @@ RESOURCES += main.qml
 
 SOURCES += \
     main.cpp \
+
+target.path = $$[QT_INSTALL_EXAMPLES]/treeview/standard
+INSTALLS += target

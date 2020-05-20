@@ -141,21 +141,21 @@
     \li styleHints.indicator - the color of the collapsed/expanded icon
     \li styleHints.indicatorCurrent - the color of the current rows collapsed/expanded icon
     \li styleHints.indicatorHovered - the color of the collapsed/expanded icon when hovered
-    \li styleHints.overlay - the color of the overlay used for *currentIndex*
-    \li styleHints.overlayHovered - the color of the overlay used for *currentIndex* when hovered
+    \li styleHints.overlay - the color of the overlay used for \l currentIndex
+    \li styleHints.overlayHovered - the color of the overlay used for \l currentIndex when hovered
     \li styleHints.foregroundOdd - the foreground color of odd rows
     \li styleHints.backgroundOdd - the background color of odd rows
     \li styleHints.foregroundEven - the foreground color of even rows
     \li styleHints.backgroundEven - the background color of even rows
     \li styleHints.foregroundCurrent - the foreground color of the current item (or
-    \li   		 the whole row, if *selectionMode* is *TreeView.List*)
+    \li   		 the whole row, if \l selectionMode is \l TreeView.List)
     \li styleHints.backgroundCurrent - the background color of the current item (or
-    \li   		 the whole row, if *selectionMode* is *TreeView.List*)
+    \li   		 the whole row, if \l selectionMode is \l TreeView.List)
     \li styleHints.foregroundHovered - the foreground color of the current item (or
-    \li   		 the whole row, if *selectionMode* is *TreeView.List*)
+    \li   		 the whole row, if \l selectionMode is \l TreeView.List)
     \li 	 hen hovered
     \li styleHints.backgroundHovered - the background color of the current item when hovered (or
-    \li   		 the whole row, if *selectionMode* is *TreeView.List*)
+    \li   		 the whole row, if \l selectionMode is \l TreeView.List)
     \li styleHints.indent - the horizontal space between a parent and a child node
     \li styleHints.columnPadding - the padding between a cell and its contents
     \li styleHints.font - the font used by text items in the delegate
@@ -364,7 +364,8 @@
     \l row and \l column.
 
     \note this index is only valid for use with the view. To create
-    a model index to use with the model, refer to the \l model API.
+    a model index to use with the model, refer to the documentation for
+    \l QAbstractItemModel.
 */
 
 /*!

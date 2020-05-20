@@ -32,9 +32,6 @@ OTHER_FILES += \
     ../Marketplace.md \
     ../Marketplace.json
 
-target.path = $$[QT_INSTALL_QML]/$$TARGETPATH
-INSTALLS += target
+QMAKE_DOCS = $$PWD/doc/treeview.qdocconf
 
-additional.path = $$[QT_INSTALL_QML]/$$TARGETPATH
-additional.files += $$QML_FILES qmldir
-INSTALLS += additional
+load(qml_plugin)

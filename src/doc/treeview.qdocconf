@@ -1,0 +1,32 @@
+include($QT_INSTALL_DOCS/global/qt-module-defaults.qdocconf)
+
+version                 = $QT_VERSION
+project                 = TreeView
+description             = A TreeView for QtQuick and QtQuickControls2
+
+moduleheader            = TreeView
+outputdir               = $$QT_INSTALL_DOCS/treeview
+headerdirs  += ..
+sourcedirs  += ..
+exampledirs += ../../../examples
+
+depends += qtqml qtquick qtdoc qtcore
+
+qhp.projects = TreeView
+
+qhp.TreeView.file                = TreeView.qhp
+qhp.TreeView.namespace           = org.qt-project.TreeView.$QT_VERSION_TAG
+qhp.TreeView.virtualFolder       = TreeView
+qhp.TreeView.indexTitle          = TreeView
+qhp.TreeView.indexRoot           =
+
+qhp.TreeView.filterAttributes    = TreeView $QT_VERSION qtrefdoc
+qhp.TreeView.customFilters.Qt.name = TreeView $QT_VERSION
+qhp.TreeView.customFilters.Qt.filterAttributes = TreeView $QT_VERSION
+qhp.TreeView.subprojects         = qmltypes
+qhp.TreeView.subprojects.qmltypes.title = QML Types
+qhp.TreeView.subprojects.qmltypes.indexTitle = TreeView
+qhp.TreeView.subprojects.qmltypes.selectors = qmltype
+qhp.TreeView.subprojects.qmltypes.sortPages = true
+
+
