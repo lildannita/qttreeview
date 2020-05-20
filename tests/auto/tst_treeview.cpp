@@ -35,7 +35,7 @@ private slots:
     void initTestCase();
 };
 
-void tst_qtgraphicaleffects::initTestCase()
+void tst_treeview::initTestCase()
 {
 }
 
