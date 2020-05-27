@@ -14,7 +14,7 @@ depends += qtqml qtquick qtdoc qtcore
 
 qhp.projects = TreeView
 
-qhp.TreeView.file                = TreeView.qhp
+qhp.TreeView.file                = treeview.qhp
 qhp.TreeView.namespace           = org.qt-project.TreeView.$QT_VERSION_TAG
 qhp.TreeView.virtualFolder       = TreeView
 qhp.TreeView.indexTitle          = TreeView
