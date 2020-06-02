@@ -1,3 +1,5 @@
+requires(qtHaveModule(widgets))
+
 TEMPLATE = app
 
 QT += gui qml quick widgets
