@@ -194,6 +194,7 @@ class QQuickTreeViewAttached : public QQuickTableViewAttached
 public:
     QQuickTreeViewAttached(QObject *parent) : QQuickTableViewAttached(parent) {}
     QQuickTreeView *view() const { return m_view; }
+    void setView(QQuickTreeView *view) { m_view = view; };
 
     bool hasChildren() const;
     void setHasChildren(bool hasChildren);

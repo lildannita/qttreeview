@@ -494,6 +494,7 @@ void QQuickTreeViewPrivate::initItemCallback(int modelIndex, QObject *object)
     if (auto attached = getAttachedObject(object)) {
         const auto context = qmlContext(object);
         const int row = context->contextProperty("row").toInt();
+        attached->setView(q);
         attached->setIsExpanded(q->isExpanded(row));
         attached->setHasChildren(q->hasChildren(row));
         attached->setDepth(m_proxyModel.depthAtRow(row));

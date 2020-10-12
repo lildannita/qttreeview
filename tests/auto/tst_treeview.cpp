@@ -42,6 +42,8 @@
 #include <QtQuick/private/qquicktableview_p.h>
 #include <QtQuick/private/qquicktableview_p_p.h>
 
+#include "testmodel.h"
+
 // Note that QQuickTreeView is not directly accessible from this test since
 // it's defined inside a QML plugin, and not inside a library we link to.
 // But since it inherits from QQuickTableView, we cast it to that instead
@@ -51,7 +53,9 @@
     auto treeView = view->rootObject()->property("treeView").value<QQuickTableView *>(); \
     QVERIFY(treeView); \
     auto treeViewPrivate = QQuickTableViewPrivate::get(treeView); \
-    Q_UNUSED(treeViewPrivate)
+    Q_UNUSED(treeViewPrivate) \
+    const auto model = treeView->model().value<TestModel *>(); \
+    Q_UNUSED(model)
 
 #define WAIT_UNTIL_POLISHED_ARG(item) \
     QVERIFY(QQuickTest::qIsPolishScheduled(item)); \
@@ -69,6 +73,8 @@ class tst_treeview : public QObject
 private slots:
     void showTreeView();
     void expandAndCollapseRoot();
+    void attachedPropertiesRoot();
+    void attachedPropertiesChildren();
 };
 
 QQuickView *tst_treeview::createView(const QString &filename)
@@ -103,6 +109,76 @@ void tst_treeview::expandAndCollapseRoot()
     WAIT_UNTIL_POLISHED;
     // Check that the view only has one row loaded again (the root of the tree)
     QCOMPARE(treeViewPrivate->loadedRows.count(), 1);
+}
+
+void tst_treeview::attachedPropertiesRoot()
+{
+    LOAD_TREEVIEW("normaltreeview.qml");
+    QCOMPARE(treeViewPrivate->loadedRows.count(), 1);
+
+    const auto rootFxItem = treeViewPrivate->loadedTableItem(QPoint(0, 0));
+    QVERIFY(rootFxItem);
+    const auto rootItem = rootFxItem->item;
+    QVERIFY(rootItem);
+
+    const auto context = qmlContext(rootItem.data());
+    const auto viewProp = context->contextProperty("view").value<QObject *>();
+    const auto hasChildren = context->contextProperty("hasChildren").toBool();
+    const auto isExpanded = context->contextProperty("isExpanded").toBool();
+    const auto depth = context->contextProperty("depth").toInt();
+
+    QCOMPARE(viewProp, treeView);
+    QCOMPARE(hasChildren, true);
+    QCOMPARE(isExpanded, false);
+    QCOMPARE(depth, 0);
+
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+
+    const auto isExpandedAfterExpand = context->contextProperty("isExpanded").toBool();
+    QCOMPARE(isExpandedAfterExpand, true);
+}
+
+void tst_treeview::attachedPropertiesChildren()
+{
+    LOAD_TREEVIEW("normaltreeview.qml");
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+    // We now expect 5 rows, the root pluss it's 4 children
+    QCOMPARE(treeViewPrivate->loadedRows.count(), 5);
+
+    // The last child has it's own children, so expand that one as well
+    const auto rootIndex = model->index(0, 0);
+    const int childCount = model->rowCount(rootIndex);
+    QCOMPARE(childCount, 4);
+    const auto lastChildIndex = model->index(childCount - 1, 0, rootIndex);
+    QVERIFY(lastChildIndex.isValid());
+    QCOMPARE(model->hasChildren(lastChildIndex), true);
+
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 4));
+    WAIT_UNTIL_POLISHED;
+    // We now expect root + 4 children + 4 children = 9 rows
+    const int rowCount = treeViewPrivate->loadedRows.count();
+    QCOMPARE(rowCount, 9);
+
+    // Go through all rows in the view, except the root
+    for (int row = 1; row < rowCount; ++row) {
+        const auto childFxItem = treeViewPrivate->loadedTableItem(QPoint(0, row));
+        QVERIFY(childFxItem);
+        const auto childItem = childFxItem->item;
+        QVERIFY(childItem);
+
+        const auto context = qmlContext(childItem.data());
+        const auto viewProp = context->contextProperty("view").value<QObject *>();
+        const auto isExpanded = context->contextProperty("isExpanded").toBool();
+        const auto depth = context->contextProperty("depth").toInt();
+        const auto hasChildren = context->contextProperty("hasChildren").toBool();
+
+        QCOMPARE(viewProp, treeView);
+        QCOMPARE(depth, row <= 4 ? 1 : 2);
+        QCOMPARE(isExpanded, row == 4);
+        QCOMPARE(hasChildren, row == 4 || row == 8);
+    }
 }
 
 QTEST_MAIN(tst_treeview)
