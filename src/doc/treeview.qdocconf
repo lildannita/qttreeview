@@ -4,7 +4,7 @@ version                 = $QT_VERSION
 project                 = TreeView
 description             = A TreeView for QtQuick and QtQuickControls2
 
-moduleheader            = TreeView
+moduleheader            =
 outputdir               = $$QT_INSTALL_DOCS/treeview
 headerdirs  += ..
 sourcedirs  += ..
