@@ -393,13 +393,17 @@ void QQuickTreeModelAdaptor::showModelChildItems(const TreeItem &parentItem, int
     if (doInsertRows)
         beginInsertRows(QModelIndex(), startIdx, startIdx + insertCount - 1);
     m_items.reserve(m_items.count() + insertCount);
+
     for (int i = 0; i < insertCount; i++) {
         const QModelIndex &cmi = m_model->index(start + i, 0, parentIndex);
-        bool expanded = m_expandedItems.contains(cmi);
-        m_items.insert(startIdx + i, TreeItem(cmi, rowDepth, expanded));
+        const bool expanded = m_expandedItems.contains(cmi);
+        const TreeItem treeItem(cmi, rowDepth, expanded);
+        m_items.insert(startIdx + i, treeItem);
+
         if (expanded)
-            m_itemsToExpand.append(&m_items[startIdx + i]);
+            m_itemsToExpand.append(treeItem);
     }
+
     if (doInsertRows)
         endInsertRows();
 
@@ -497,16 +501,16 @@ void QQuickTreeModelAdaptor::expandRow(int n)
     QVector<int> changedRole(1, ExpandedRole);
     emit dataChanged(index(n, m_column), index(n, m_column), changedRole);
 
-    m_itemsToExpand.append(&item);
+    m_itemsToExpand.append(item);
     expandPendingRows();
 }
 
 void QQuickTreeModelAdaptor::expandPendingRows(bool doInsertRows)
 {
     while (!m_itemsToExpand.isEmpty()) {
-        TreeItem *item = m_itemsToExpand.takeFirst();
-        Q_ASSERT(item->expanded);
-        const QModelIndex &index = item->index;
+        const TreeItem item = m_itemsToExpand.takeFirst();
+        Q_ASSERT(item.expanded);
+        const QModelIndex &index = item.index;
         int childrenCount = m_model->rowCount(index);
         if (childrenCount == 0) {
             if (m_model->hasChildren(index) && m_model->canFetchMore(index))
@@ -517,7 +521,7 @@ void QQuickTreeModelAdaptor::expandPendingRows(bool doInsertRows)
         // TODO Pre-compute the total number of items made visible
         // so that we only call a single beginInsertRows()/endInsertRows()
         // pair per expansion (same as we do for collapsing).
-        showModelChildItems(*item, 0, childrenCount - 1, doInsertRows, false);
+        showModelChildItems(item, 0, childrenCount - 1, doInsertRows, false);
     }
 }
 

@@ -187,7 +187,7 @@ private:
     QPersistentModelIndex m_rootIndex;
     QList<TreeItem> m_items;
     QSet<QPersistentModelIndex> m_expandedItems;
-    QList<TreeItem *> m_itemsToExpand;
+    QList<TreeItem> m_itemsToExpand;
     mutable int m_lastItemIndex = 0;
     bool m_visibleRowsMoved = false;
     int m_signalAggregatorStack = 0;
