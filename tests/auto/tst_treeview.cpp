@@ -32,16 +32,77 @@
 
 #include <qtest.h>
 
+#include <QtQuickTest/quicktest.h>
+
+#include <QtQuick/qquickview.h>
+#include <QtQml/qqmlapplicationengine.h>
+#include <QtQml/qqmlcontext.h>
+
+#include <QtQuick/private/qquicktableview_p.h>
+#include <QtQuick/private/qquicktableview_p.h>
+#include <QtQuick/private/qquicktableview_p_p.h>
+
+// Note that QQuickTreeView is not directly accessible from this test since
+// it's defined inside a QML plugin, and not inside a library we link to.
+// But since it inherits from QQuickTableView, we cast it to that instead
+#define LOAD_TREEVIEW(FILENAME) \
+    QQuickView *view = createView(FILENAME); \
+    QVERIFY(QTest::qWaitForWindowActive(view)); \
+    auto treeView = view->rootObject()->property("treeView").value<QQuickTableView *>(); \
+    QVERIFY(treeView); \
+    auto treeViewPrivate = QQuickTableViewPrivate::get(treeView); \
+    Q_UNUSED(treeViewPrivate)
+
+#define WAIT_UNTIL_POLISHED_ARG(item) \
+    QVERIFY(QQuickTest::qIsPolishScheduled(item)); \
+    QVERIFY(QQuickTest::qWaitForItemPolished(item))
+#define WAIT_UNTIL_POLISHED WAIT_UNTIL_POLISHED_ARG(treeView)
+
+// ########################################################
+
 class tst_treeview : public QObject
 {
     Q_OBJECT
 
+    QQuickView *createView(const QString &filename);
+
 private slots:
-    void initTestCase();
+    void showTreeView();
+    void expandAndCollapseRoot();
 };
 
-void tst_treeview::initTestCase()
+QQuickView *tst_treeview::createView(const QString &filename)
 {
+    QQuickView *window = new QQuickView(nullptr);
+    window->setFramePosition(QPoint(100, 100));
+    window->setSource(QUrl(QStringLiteral("qrc:///data/") + filename));
+    window->show();
+    return window;
+}
+
+void tst_treeview::showTreeView()
+{
+    LOAD_TREEVIEW("normaltreeview.qml");
+    // Check that the view is showing the root of the tree
+    QCOMPARE(treeViewPrivate->loadedRows.count(), 1);
+}
+
+void tst_treeview::expandAndCollapseRoot()
+{
+    LOAD_TREEVIEW("normaltreeview.qml");
+    // Check that the view only has one row loaded so far (the root of the tree)
+    QCOMPARE(treeViewPrivate->loadedRows.count(), 1);
+
+    // Expand the root
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+    // We now expect 5 rows, the root pluss it's 4 children
+    QCOMPARE(treeViewPrivate->loadedRows.count(), 5);
+
+    QMetaObject::invokeMethod(treeView, "collapse", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+    // Check that the view only has one row loaded again (the root of the tree)
+    QCOMPARE(treeViewPrivate->loadedRows.count(), 1);
 }
 
 QTEST_MAIN(tst_treeview)
