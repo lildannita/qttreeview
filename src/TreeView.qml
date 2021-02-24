@@ -62,12 +62,19 @@ TreeViewTemplate {
         // Don't leak API that might not be support
         // by all styles into the public API.
         id: d
-        property int hoveredColumn: -1
-        property int hoveredRow: -1
+        property var hoverIndex: control.viewIndex(-1, -1)
+        property bool hoverEnabled: styleHints.foregroundHovered.a > 0 || styleHints.backgroundHovered.a > 0
+
+        function updateHoverIndex(index, hovered) {
+            if (hovered)
+                hoverIndex = index
+            else if (hoverIndex === index)
+                hoverIndex = control.viewIndex(-1, -1)
+        }
 
         function bgColor(column, row) {
-            if (row === d.hoveredRow
-                    && (column === d.hoveredColumn || navigationMode === TreeView.List)
+            if (row === d.hoverIndex.row
+                    && (column === d.hoverIndex.column || navigationMode === TreeView.List)
                     && styleHints.backgroundHovered.a > 0)
                 return styleHints.backgroundHovered
             else if (row === currentIndex.row)
@@ -79,8 +86,8 @@ TreeViewTemplate {
         }
 
         function fgColor(column, row) {
-            if (row === d.hoveredRow
-                    && (column === d.hoveredColumn || navigationMode === TreeView.List)
+            if (row === d.hoverIndex.row
+                    && (column === d.hoverIndex.column || navigationMode === TreeView.List)
                     && styleHints.foregroundHovered.a > 0)
                 return styleHints.foregroundHovered
             else if (row === currentIndex.row)
@@ -92,8 +99,8 @@ TreeViewTemplate {
         }
 
         function indicatorColor(column, row) {
-            if (row === d.hoveredRow
-                    && (column === d.hoveredColumn || navigationMode === TreeView.List)
+            if (row === d.hoverIndex.row
+                    && (column === d.hoverIndex.column || navigationMode === TreeView.List)
                     && styleHints.indicatorHovered.a > 0)
                 return styleHints.indicatorHovered
             else if (row === currentIndex.row)
@@ -103,33 +110,13 @@ TreeViewTemplate {
         }
 
         function overlayColor() {
-            if (d.hoveredRow === currentIndex.row
-                    && (d.hoveredColumn === currentIndex.column || navigationMode === TreeView.List)
+            if (d.hoverIndex.row === currentIndex.row
+                    && (d.hoverIndex.column === currentIndex.column || navigationMode === TreeView.List)
                     && styleHints.overlayHovered.a > 0)
                 return styleHints.overlayHovered
             else
                 return styleHints.overlay
 
-        }
-    }
-
-    HoverHandler {
-        enabled: styleHints.foregroundHovered.a > 0 || styleHints.backgroundHovered.a > 0
-        onPointChanged: {
-            if (point.position === Qt.point(0, 0)) {
-                // Work around HoverHandler bug that
-                // happens when opening a popup Menu.
-                return
-            }
-            var posInTreeView = control.mapFromItem(parent, point.position)
-            d.hoveredColumn = control.columnAtX(posInTreeView.x, true)
-            d.hoveredRow = control.rowAtY(posInTreeView.y, true)
-        }
-        onHoveredChanged: {
-            if (!hovered) {
-                d.hoveredColumn = -1
-                d.hoveredRow = -1
-            }
         }
     }
 
@@ -173,6 +160,11 @@ TreeViewTemplate {
                     font: styleHints.font
                     text: model.display
                 }
+
+                HoverHandler {
+                    enabled: d.hoverEnabled
+                    onHoveredChanged: d.updateHoverIndex(control.viewIndex(column, row), hovered)
+                }
             }
         }
 
@@ -190,6 +182,10 @@ TreeViewTemplate {
                     clip: true
                 }
 
+                HoverHandler {
+                    enabled: d.hoverEnabled
+                    onHoveredChanged: d.updateHoverIndex(control.viewIndex(column, row), hovered)
+                }
             }
         }
     }
