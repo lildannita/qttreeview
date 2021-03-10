@@ -30,10 +30,10 @@
 **
 ****************************************************************************/
 
-import QtQuick 2.15
-import Qt.labs.qmlmodels 1.0
-import QtQuick.Shapes 1.0
-import QtQuick.TreeView 2.15
+import QtQuick
+import Qt.labs.qmlmodels
+import QtQuick.Shapes
+import QtQuick.TreeView
 
 TreeViewTemplate {
     id: control

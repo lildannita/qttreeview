@@ -103,6 +103,16 @@ private:
     QFont m_font;
 };
 
+// This struct in necessary in order for TreeView to provide
+// access to revisioned properties in QQuickTableView
+struct QQuickTableViewForeign
+{
+    Q_GADGET
+    QML_ANONYMOUS
+    QML_FOREIGN(QQuickTableView)
+    QML_ADDED_IN_VERSION(2, 12)
+};
+
 class QQuickTreeView : public QQuickTableView
 {
     Q_OBJECT
@@ -114,7 +124,7 @@ class QQuickTreeView : public QQuickTableView
     Q_PROPERTY(QQuickTreeViewStyleHints *styleHints READ styleHints CONSTANT);
 
     QML_NAMED_ELEMENT(TreeViewTemplate)
-    QML_ADDED_IN_MINOR_VERSION(15)
+    QML_ADDED_IN_VERSION(2, 15)
     QML_ATTACHED(QQuickTreeViewAttached)
 
 public:

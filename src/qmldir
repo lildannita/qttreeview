@@ -3,3 +3,4 @@ plugin qquicktreeviewplugin
 classname QQuickTreeViewPlugin
 
 TreeView 2.15 TreeView.qml
+TreeView 6.0 TreeView.qml

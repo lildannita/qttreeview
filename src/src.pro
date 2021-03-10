@@ -11,7 +11,7 @@ TARGET = qquicktreeviewplugin
 TARGETPATH = QtQuick/TreeView
 
 QML_IMPORT_NAME = QtQuick.TreeView
-QML_IMPORT_MAJOR_VERSION = 2
+QML_IMPORT_MAJOR_VERSION = 6
 
 SOURCES += \
     qquicktreeviewplugin.cpp \
