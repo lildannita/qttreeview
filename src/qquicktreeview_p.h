@@ -64,7 +64,11 @@ class QQuickTreeViewStyleHints : public QObject
 
     QML_NAMED_ELEMENT(TreeViewStyleHints)
     QML_UNCREATABLE("TreeViewStyleHints is not creatable")
+#ifdef QML_ADDED_IN_VERSION
+    QML_ADDED_IN_VERSION(2, 15)
+#else
     QML_ADDED_IN_MINOR_VERSION(15)
+#endif
 
 signals:
     void indicatorChanged();
@@ -110,7 +114,11 @@ struct QQuickTableViewForeign
     Q_GADGET
     QML_ANONYMOUS
     QML_FOREIGN(QQuickTableView)
+#ifdef QML_ADDED_IN_VERSION
     QML_ADDED_IN_VERSION(2, 12)
+#else
+    QML_ADDED_IN_MINOR_VERSION(12)
+#endif
 };
 
 class QQuickTreeView : public QQuickTableView
@@ -124,7 +132,11 @@ class QQuickTreeView : public QQuickTableView
     Q_PROPERTY(QQuickTreeViewStyleHints *styleHints READ styleHints CONSTANT);
 
     QML_NAMED_ELEMENT(TreeViewTemplate)
+#ifdef QML_ADDED_IN_VERSION
     QML_ADDED_IN_VERSION(2, 15)
+#else
+    QML_ADDED_IN_MINOR_VERSION(15)
+#endif
     QML_ATTACHED(QQuickTreeViewAttached)
 
 public:

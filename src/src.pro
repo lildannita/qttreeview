@@ -11,7 +11,25 @@ TARGET = qquicktreeviewplugin
 TARGETPATH = QtQuick/TreeView
 
 QML_IMPORT_NAME = QtQuick.TreeView
-QML_IMPORT_MAJOR_VERSION = 6
+
+equals(QT_MAJOR_VERSION, 5) {
+    QML_IMPORT_MAJOR_VERSION = 2
+    QML_FILES += qt5/TreeView.qml
+    DYNAMIC_QMLDIR = \
+    "module QtQuick.TreeView" \
+    "plugin qquicktreeviewplugin" \
+    "classname QQuickTreeViewPlugin" \
+    "TreeView 2.15 qt5/TreeView.qml"
+} else {
+    QML_IMPORT_MAJOR_VERSION = 6
+    QML_FILES += TreeView.qml
+    DYNAMIC_QMLDIR = \
+    "module QtQuick.TreeView" \
+    "plugin qquicktreeviewplugin" \
+    "classname QQuickTreeViewPlugin" \
+    "TreeView 2.15 TreeView.qml" \
+    "TreeView 6.0 TreeView.qml"
+}
 
 SOURCES += \
     qquicktreeviewplugin.cpp \
@@ -23,10 +41,7 @@ HEADERS += \
     qquicktreeview_p_p.h \
     qquicktreemodeladaptor_p.h \
 
-QML_FILES += TreeView.qml
-
 OTHER_FILES += \
-    qmldir \
     $$QML_FILES \
     ../README.md \
     ../Marketplace.md \
