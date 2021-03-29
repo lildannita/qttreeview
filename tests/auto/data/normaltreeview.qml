@@ -30,10 +30,10 @@
 **
 ****************************************************************************/
 
-import QtQuick
-import QtQuick.Window
-import QtQuick.TreeView
-import TestModel
+import QtQuick 2.15
+import QtQuick.Window 2.15
+import QtQuick.TreeView 2.15
+import TestModel 1.0
 
 Item {
     width: 800

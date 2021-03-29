@@ -610,7 +610,7 @@ void QQuickTreeModelAdaptor::modelDataChanged(const QModelIndex &topLeft, const 
         return;
     }
 
-    int topIndex = itemIndex(topLeft);
+    int topIndex = itemIndex(topLeft.siblingAtColumn(0));
     if (topIndex == -1) // 'parent' is not visible anymore, though it's been expanded previously
         return;
     for (int i = topLeft.row(); i <= bottomRigth.row(); i++) {
@@ -626,7 +626,7 @@ void QQuickTreeModelAdaptor::modelDataChanged(const QModelIndex &topLeft, const 
                 break;
             ++bottomIndex;
         }
-        emit dataChanged(index(topIndex, m_column), index(bottomIndex, m_column), roles);
+        emit dataChanged(index(topIndex, topLeft.column()), index(bottomIndex, bottomRigth.column()), roles);
 
         i += bottomIndex - topIndex;
         if (i == bottomRigth.row())

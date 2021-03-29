@@ -54,7 +54,7 @@
     QVERIFY(treeView); \
     auto treeViewPrivate = QQuickTableViewPrivate::get(treeView); \
     Q_UNUSED(treeViewPrivate) \
-    const auto model = treeView->model().value<TestModel *>(); \
+    auto model = treeView->model().value<TestModel *>(); \
     Q_UNUSED(model)
 
 #define WAIT_UNTIL_POLISHED_ARG(item) \
@@ -75,6 +75,7 @@ private slots:
     void expandAndCollapseRoot();
     void attachedPropertiesRoot();
     void attachedPropertiesChildren();
+    void updatedModifiedModel();
 };
 
 QQuickView *tst_treeview::createView(const QString &filename)
@@ -179,6 +180,30 @@ void tst_treeview::attachedPropertiesChildren()
         QCOMPARE(isExpanded, row == 4);
         QCOMPARE(hasChildren, row == 4 || row == 8);
     }
+}
+void tst_treeview::updatedModifiedModel()
+{
+    LOAD_TREEVIEW("editabletreeview.qml");
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+    // We now expect 5 rows, the root plus it's 4 children
+    QCOMPARE(treeViewPrivate->loadedRows.count(), 5);
+
+    auto rootFxItem = treeViewPrivate->loadedTableItem(QPoint(0, 0));
+    QVERIFY(rootFxItem);
+    auto rootItem = rootFxItem->item;
+    QVERIFY(rootItem);
+    QCOMPARE(rootItem->property("text"), "0, 0");
+    model->setData(model->index(0, 0), QVariant(QString("Changed")));
+    QCOMPARE(rootItem->property("text"), "Changed");
+
+    auto rootFxItemCol1 = treeViewPrivate->loadedTableItem(QPoint(1, 2));
+    QVERIFY(rootFxItemCol1);
+    auto rootItemCol1 = rootFxItemCol1->item;
+    QVERIFY(rootItemCol1);
+    QCOMPARE(rootItemCol1->property("text"), "1, 1");
+    model->setData(model->index(1, 1, model->index(0,0)), QVariant(QString("Changed")));
+    QCOMPARE(rootItemCol1->property("text"), "Changed");
 }
 
 QTEST_MAIN(tst_treeview)

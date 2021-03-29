@@ -53,6 +53,8 @@ TestModel::TestModel(QObject *parent)
     : QAbstractItemModel(parent)
 {
     m_rootItem.reset(new TreeItem());
+    for (int col = 0; col < m_columnCount; ++col)
+        m_rootItem.data()->m_entries << QVariant(QString("0, %1").arg(col));
     createTreeRecursive(m_rootItem.data(), 4, 0, 4);
 }
 
@@ -60,6 +62,8 @@ void TestModel::createTreeRecursive(TreeItem *item, int childCount, int currentD
 {
     for (int row = 0; row < childCount; ++row) {
         auto childItem = new TreeItem(item);
+        for (int col = 0; col < m_columnCount; ++col)
+            childItem->m_entries << QVariant(QString("%1, %2").arg(row).arg(col));
         item->m_childItems.append(childItem);
         if (currentDepth < maxDepth && row == childCount - 1)
             createTreeRecursive(childItem, childCount, currentDepth + 1, maxDepth);
@@ -82,13 +86,29 @@ int TestModel::rowCount(const QModelIndex &parent) const
 
 int TestModel::columnCount(const QModelIndex &) const
 {
-    return 1;
+    return m_columnCount;
 }
 
 QVariant TestModel::data(const QModelIndex &index, int role) const
 {
     Q_UNUSED(role)
-    return QVariant::fromValue(QString("%1, %2").arg(index.row()).arg(index.column()));
+    if (!index.isValid())
+        return QVariant();
+    TreeItem *item = treeItem(index);
+    return item->m_entries.at(index.column());
+}
+
+bool TestModel::setData(const QModelIndex &index, const QVariant &value, int role)
+{
+    Q_UNUSED(role)
+    if (!index.isValid())
+        return false;
+    TreeItem *item = treeItem(index);
+    if (!item)
+        return false;
+    item->m_entries[index.column()] = value;
+    emit dataChanged(index, index);
+    return true;
 }
 
 QModelIndex TestModel::index(int row, int column, const QModelIndex &parent) const
@@ -98,13 +118,13 @@ QModelIndex TestModel::index(int row, int column, const QModelIndex &parent) con
         return QModelIndex();
     if (!parent.isValid())
         return createIndex(0, 0, m_rootItem.data());
-    return createIndex(row, 0, treeItem(parent)->m_childItems.at(row));
+    return createIndex(row, column, treeItem(parent)->m_childItems.at(row));
 }
 
 QModelIndex TestModel::parent(const QModelIndex &index) const
 {
-    const TreeItem *parent = treeItem(index)->m_parentItem;
-    if (!parent)
+    TreeItem *parentItem = treeItem(index)->m_parentItem;
+    if (!parentItem)
         return QModelIndex();
-    return createIndex(parent->row(), 0, parent);
+    return createIndex(parentItem->row(), 0, parentItem);
 }
