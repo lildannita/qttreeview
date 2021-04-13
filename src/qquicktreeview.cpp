@@ -727,7 +727,13 @@ int QQuickTreeView::rowAtY(int y, bool includeSpacing)
     qreal currentRowEnd = d->loadedTableOuterRect.y() - contentY();
     int foundRow = -1;
 
+// in Qt 6.x QQuickTableview uses `QFlatMap` which keys() doesn't allocate
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     for (auto const row : qAsConst(d->loadedRows).keys()) {
+#else
+    for (auto it = d->loadedRows.keyBegin(), end = d->loadedRows.keyEnd(); it != end; ++it) {
+        const auto row = *it;
+#endif
         currentRowEnd += d->effectiveRowHeight(row);
         if (y < currentRowEnd) {
             foundRow = row;
@@ -759,7 +765,13 @@ int QQuickTreeView::columnAtX(int x, bool includeSpacing)
     qreal currentColumnEnd = d->loadedTableOuterRect.x() - contentX();
     int foundColumn = -1;
 
+// in Qt 6.x QQuickTableview uses `QFlatMap` which keys() doesn't allocate
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     for (auto const column : qAsConst(d->loadedColumns).keys()) {
+#else
+    for (auto it = d->loadedColumns.keyBegin(), end = d->loadedColumns.keyEnd(); it != end; ++it) {
+        const auto column = *it;
+#endif
         currentColumnEnd += d->effectiveColumnWidth(column);
         if (x < currentColumnEnd) {
             foundColumn = column;
