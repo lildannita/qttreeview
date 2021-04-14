@@ -570,6 +570,9 @@ qreal QQuickTreeViewPrivate::effectiveColumnWidth(int column) const
 void QQuickTreeViewPrivate::moveCurrentViewIndex(int directionX, int directionY)
 {
     Q_Q(QQuickTreeView);
+    if (loadedItems.isEmpty())
+        return;
+
     const QModelIndex oldViewIndex = q->mapFromModel(m_currentModelIndex);
     const int row = qBound(0, oldViewIndex.row() + directionY, q->rows() - 1);
     const int column = qBound(0, oldViewIndex.column() + directionX, q->columns() - 1);

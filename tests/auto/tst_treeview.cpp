@@ -75,6 +75,7 @@ private slots:
     void expandAndCollapseRoot();
     void attachedPropertiesRoot();
     void attachedPropertiesChildren();
+    void emptyModel();
     void updatedModifiedModel();
 };
 
@@ -181,6 +182,30 @@ void tst_treeview::attachedPropertiesChildren()
         QCOMPARE(hasChildren, row == 4 || row == 8);
     }
 }
+
+void tst_treeview::emptyModel()
+{
+    // Check that you can assign an empty model, and that
+    // calling functions will work as expected (and at least not crash)
+    LOAD_TREEVIEW("normaltreeview.qml");
+    treeView->setModel(QVariant());
+    WAIT_UNTIL_POLISHED;
+
+    QCOMPARE(treeViewPrivate->loadedItems.count(), 0);
+    QCOMPARE(treeView->rows(), 0);
+    QCOMPARE(treeView->columns(), 0);
+
+    // Check that we don't crash:
+    QTest::keyEvent(QTest::Click, treeView->window(), Qt::Key_Up);
+    QTest::keyEvent(QTest::Click, treeView->window(), Qt::Key_Down);
+    QTest::keyEvent(QTest::Click, treeView->window(), Qt::Key_Left);
+    QTest::keyEvent(QTest::Click, treeView->window(), Qt::Key_Right);
+
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
+    QMetaObject::invokeMethod(treeView, "collapse", Q_ARG(int, 0));
+    QMetaObject::invokeMethod(treeView, "toggleExpanded", Q_ARG(int, 0));
+}
+
 void tst_treeview::updatedModifiedModel()
 {
     LOAD_TREEVIEW("editabletreeview.qml");
