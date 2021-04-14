@@ -77,6 +77,7 @@ private slots:
     void attachedPropertiesChildren();
     void emptyModel();
     void updatedModifiedModel();
+    void keypressOverload();
 };
 
 QQuickView *tst_treeview::createView(const QString &filename)
@@ -229,6 +230,27 @@ void tst_treeview::updatedModifiedModel()
     QCOMPARE(rootItemCol1->property("text"), "1, 1");
     model->setData(model->index(1, 1, model->index(0,0)), QVariant(QString("Changed")));
     QCOMPARE(rootItemCol1->property("text"), "Changed");
+}
+
+void tst_treeview::keypressOverload()
+{
+    // Check that TreeView only eats the key events it uses
+    LOAD_TREEVIEW("keypress.qml");
+    treeView->forceActiveFocus();
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+
+    QTest::keyEvent(QTest::Click, treeView->window(), Qt::Key_Down);
+    int treeViewPressed = view->rootObject()->property("treeViewPressed").value<int>();
+    int parentPressed = view->rootObject()->property("parentPressed").value<int>();
+    QCOMPARE(treeViewPressed, Qt::Key_Down);
+    QCOMPARE(parentPressed, Qt::Key(0));
+
+    QTest::keyEvent(QTest::Click, treeView->window(), Qt::Key_A);
+    treeViewPressed = view->rootObject()->property("treeViewPressed").value<int>();
+    parentPressed = view->rootObject()->property("parentPressed").value<int>();
+    QCOMPARE(treeViewPressed, Qt::Key_A);
+    QCOMPARE(parentPressed, Qt::Key_A);
 }
 
 QTEST_MAIN(tst_treeview)

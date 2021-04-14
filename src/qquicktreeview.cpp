@@ -889,6 +889,7 @@ void QQuickTreeView::keyPressEvent(QKeyEvent *e)
         toggleModelIndexExpanded(d->m_currentModelIndex);
         break;
     default:
+        QQuickTableView::keyPressEvent(e);
         break;
     }
 }
