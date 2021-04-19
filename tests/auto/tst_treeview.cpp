@@ -190,6 +190,7 @@ void tst_treeview::emptyModel()
     // calling functions will work as expected (and at least not crash)
     LOAD_TREEVIEW("normaltreeview.qml");
     treeView->setModel(QVariant());
+    treeView->forceActiveFocus();
     WAIT_UNTIL_POLISHED;
 
     QCOMPARE(treeViewPrivate->loadedItems.count(), 0);
@@ -205,6 +206,17 @@ void tst_treeview::emptyModel()
     QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
     QMetaObject::invokeMethod(treeView, "collapse", Q_ARG(int, 0));
     QMetaObject::invokeMethod(treeView, "toggleExpanded", Q_ARG(int, 0));
+
+    int depth;
+    bool hasChildren, hasSiblings, isExpanded;
+    QMetaObject::invokeMethod(treeView, "depth", Q_RETURN_ARG(int, depth), Q_ARG(int, 0));
+    QMetaObject::invokeMethod(treeView, "hasChildren", Q_RETURN_ARG(bool, hasChildren), Q_ARG(int, 0));
+    QMetaObject::invokeMethod(treeView, "hasSiblings", Q_RETURN_ARG(bool, hasSiblings), Q_ARG(int, 0));
+    QMetaObject::invokeMethod(treeView, "isExpanded", Q_RETURN_ARG(bool, isExpanded), Q_ARG(int, 0));
+    QCOMPARE(depth, -1);
+    QCOMPARE(hasChildren, false);
+    QCOMPARE(hasSiblings, false);
+    QCOMPARE(isExpanded, false);
 }
 
 void tst_treeview::updatedModifiedModel()
