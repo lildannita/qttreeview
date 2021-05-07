@@ -8,9 +8,10 @@
 Provides  a  tree  view to  display  data  from  a  QAbstractItemModel.
 
 ## Build
-- git clone https://git.qt.io/rigustav/treeview
+- git clone https://code.qt.io/qt-extensions/qttreeview.git
 - cd treeview
 - qmake && make && make install
+- make sub-examples (if you want the examples built as well)
 
 ## Documentation
 #### int  currentIndex
