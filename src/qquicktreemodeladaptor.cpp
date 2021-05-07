@@ -116,7 +116,7 @@ void QQuickTreeModelAdaptor::clearModelData()
     endResetModel();
 }
 
-const QModelIndex &QQuickTreeModelAdaptor::rootIndex() const
+QModelIndex QQuickTreeModelAdaptor::rootIndex() const
 {
     return m_rootIndex;
 }

@@ -65,7 +65,7 @@ public:
     explicit QQuickTreeModelAdaptor(QObject *parent = nullptr);
 
     QAbstractItemModel *model() const;
-    const QModelIndex &rootIndex() const;
+    QModelIndex rootIndex() const;
     void setRootIndex(const QModelIndex &idx);
     void resetRootIndex();
 
