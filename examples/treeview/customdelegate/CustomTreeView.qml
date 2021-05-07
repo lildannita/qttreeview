@@ -144,7 +144,7 @@ TreeViewTemplate {
                 implicitHeight: Math.max(indicator.height, treeNodeLabel.height)
                 color: d.bgColor(column, row)
 
-                property TreeView view: TreeView.view
+                property CustomTreeView view: TreeView.view
                 property bool hasChildren: TreeView.hasChildren
                 property bool isExpanded: TreeView.isExpanded
                 property int depth: TreeView.depth
