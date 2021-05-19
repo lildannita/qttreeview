@@ -78,6 +78,7 @@ private slots:
     void emptyModel();
     void updatedModifiedModel();
     void keypressOverload();
+    void invalidModelIndex();
 };
 
 QQuickView *tst_treeview::createView(const QString &filename)
@@ -263,6 +264,21 @@ void tst_treeview::keypressOverload()
     parentPressed = view->rootObject()->property("parentPressed").value<int>();
     QCOMPARE(treeViewPressed, Qt::Key_A);
     QCOMPARE(parentPressed, Qt::Key_A);
+}
+
+void tst_treeview::invalidModelIndex()
+{
+    // Check that you can call pass an invalid QModelIndex to the
+    // TreeView API without causing a crash / assert.
+    LOAD_TREEVIEW("normaltreeview.qml");
+    QMetaObject::invokeMethod(treeView, "isModelIndexExpanded", Q_ARG(QModelIndex, QModelIndex()));
+    QMetaObject::invokeMethod(treeView, "collapseModelIndex", Q_ARG(QModelIndex, QModelIndex()));
+    QMetaObject::invokeMethod(treeView, "expandModelIndex", Q_ARG(QModelIndex, QModelIndex()));
+    QMetaObject::invokeMethod(treeView, "toggleModelIndexExpanded", Q_ARG(QModelIndex, QModelIndex()));
+    QMetaObject::invokeMethod(treeView, "itemAtIndex", Q_ARG(QModelIndex, QModelIndex()));
+    QMetaObject::invokeMethod(treeView, "itemAtModelIndex", Q_ARG(QModelIndex, QModelIndex()));
+    QMetaObject::invokeMethod(treeView, "mapToModel", Q_ARG(QModelIndex, QModelIndex()));
+    QMetaObject::invokeMethod(treeView, "mapFromModel", Q_ARG(QModelIndex, QModelIndex()));
 }
 
 QTEST_MAIN(tst_treeview)

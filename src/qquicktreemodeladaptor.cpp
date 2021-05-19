@@ -258,6 +258,9 @@ bool QQuickTreeModelAdaptor::childrenVisible(const QModelIndex &index)
 
 QModelIndex QQuickTreeModelAdaptor::mapToModel(const QModelIndex &index) const
 {
+    if (!index.isValid())
+        return QModelIndex();
+
     const int row = index.row();
     if (row < 0 || row > m_items.count() - 1)
         return QModelIndex();
@@ -268,6 +271,9 @@ QModelIndex QQuickTreeModelAdaptor::mapToModel(const QModelIndex &index) const
 
 QModelIndex QQuickTreeModelAdaptor::mapFromModel(const QModelIndex &index) const
 {
+    if (!index.isValid())
+        return QModelIndex();
+
     int row = -1;
     for (int i = 0; i < m_items.count(); ++i) {
         const QModelIndex proxyIndex = m_items[i].index;
