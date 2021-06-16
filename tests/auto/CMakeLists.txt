@@ -4,7 +4,7 @@
 ## tst_treeview Test:
 #####################################################################
 
-qt_add_test(tst_treeview
+qt_internal_add_test(tst_treeview
     SOURCES
         testmodel.cpp testmodel.h
         tst_treeview.cpp
@@ -21,7 +21,7 @@ set(qmake_immediate_resource_files
     "data"
 )
 
-qt_add_resource(tst_treeview "qmake_immediate"
+qt_internal_add_resource(tst_treeview "qmake_immediate"
     PREFIX
         "/"
     FILES
