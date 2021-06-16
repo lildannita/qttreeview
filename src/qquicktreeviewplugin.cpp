@@ -35,15 +35,23 @@
 
 QT_BEGIN_NAMESPACE
 
+void qml_register_types_QtQuick_TreeView();
+
 class QQuickTreeViewPlugin : public QQmlExtensionPlugin
 {
     Q_OBJECT
     Q_PLUGIN_METADATA(IID QQmlExtensionInterface_iid)
 
 public:
+    QQuickTreeViewPlugin(QObject *parent = nullptr) : QQmlExtensionPlugin(parent)
+    {
+        volatile auto registration = &qml_register_types_QtQuick_TreeView;
+        Q_UNUSED(registration);
+    }
     void initializeEngine(QQmlEngine *, const char *) override {};
     void registerTypes(const char *) override {};
 };
+
 
 QT_END_NAMESPACE
 
