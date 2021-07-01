@@ -19,7 +19,9 @@ equals(QT_MAJOR_VERSION, 5) {
     "module QtQuick.TreeView" \
     "plugin qquicktreeviewplugin" \
     "classname QQuickTreeViewPlugin" \
-    "TreeView 2.15 qt5/TreeView.qml"
+    "TreeView 2.15 qt5/TreeView.qml" \
+    "depends QtQuick.Shapes 2.15" \
+    "depends Qt.labs.qmlmodels 1.0"
 } else {
     QML_IMPORT_MAJOR_VERSION = 6
     QML_FILES += TreeView.qml
@@ -28,7 +30,9 @@ equals(QT_MAJOR_VERSION, 5) {
     "plugin qquicktreeviewplugin" \
     "classname QQuickTreeViewPlugin" \
     "TreeView 2.15 TreeView.qml" \
-    "TreeView 6.0 TreeView.qml"
+    "TreeView 6.0 TreeView.qml" \
+    "depends QtQuick.Shapes 2.15" \
+    "depends Qt.labs.qmlmodels 1.0"
 }
 
 SOURCES += \
