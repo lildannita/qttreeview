@@ -13,6 +13,9 @@ Provides  a  tree  view to  display  data  from  a  QAbstractItemModel.
 - qmake && make && make install
 - make sub-examples (if you want the examples built as well)
 
+**NOTE:** If you use Qt 6, you can also build with cmake. But if you're using a Qt version
+below Qt 6.2, you need to do "git checkout 6.1" before building.
+
 ## Documentation
 #### int  currentIndex
 This property holds the view index that has been selected as current. Selecting an index to be current is done by either using the arrow keys, clicking on a row (or a cell) with the mouse, or assign *currentIndex* a value explicitly.
