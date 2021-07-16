@@ -607,9 +607,9 @@ void QQuickTreeModelAdaptor::modelHasBeenReset()
     ASSERT_CONSISTENCY();
 }
 
-void QQuickTreeModelAdaptor::modelDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRigth, const QVector<int> &roles)
+void QQuickTreeModelAdaptor::modelDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRight, const QVector<int> &roles)
 {
-    Q_ASSERT(topLeft.parent() == bottomRigth.parent());
+    Q_ASSERT(topLeft.parent() == bottomRight.parent());
     const QModelIndex &parent = topLeft.parent();
     if (parent.isValid() && !childrenVisible(parent)) {
         ASSERT_CONSISTENCY();
@@ -619,7 +619,7 @@ void QQuickTreeModelAdaptor::modelDataChanged(const QModelIndex &topLeft, const 
     int topIndex = itemIndex(topLeft.siblingAtColumn(0));
     if (topIndex == -1) // 'parent' is not visible anymore, though it's been expanded previously
         return;
-    for (int i = topLeft.row(); i <= bottomRigth.row(); i++) {
+    for (int i = topLeft.row(); i <= bottomRight.row(); i++) {
         // Group items with same parent to minize the number of 'dataChanged()' emits
         int bottomIndex = topIndex;
         while (bottomIndex < m_items.count()) {
@@ -628,14 +628,14 @@ void QQuickTreeModelAdaptor::modelDataChanged(const QModelIndex &topLeft, const 
                 --bottomIndex;
                 break;
             }
-            if (idx.row() == bottomRigth.row())
+            if (idx.row() == bottomRight.row())
                 break;
             ++bottomIndex;
         }
-        emit dataChanged(index(topIndex, topLeft.column()), index(bottomIndex, bottomRigth.column()), roles);
+        emit dataChanged(index(topIndex, topLeft.column()), index(bottomIndex, bottomRight.column()), roles);
 
         i += bottomIndex - topIndex;
-        if (i == bottomRigth.row())
+        if (i == bottomRight.row())
             break;
         topIndex = bottomIndex + 1;
         while (topIndex < m_items.count()
