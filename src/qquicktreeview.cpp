@@ -486,33 +486,48 @@ QQuickTreeViewAttached *QQuickTreeViewPrivate::getAttachedObject(const QObject *
     return static_cast<QQuickTreeViewAttached *>(attachedObject);
 }
 
+void QQuickTreeViewPrivate::dataChangedCallback(
+        const QModelIndex &topLeft, const QModelIndex &bottomRight, const QVector<int> &roles)
+{
+    Q_UNUSED(roles);
+
+    for (int row = topLeft.row(); row <= bottomRight.row(); ++row) {
+        for (int column = topLeft.column(); column <= bottomRight.column(); ++column) {
+            const QPoint cell(column, row);
+            auto item = itemAtCell(cell);
+            if (!item)
+                continue;
+
+            updateAttachedProperties(item);
+        }
+    }
+}
+
 void QQuickTreeViewPrivate::initItemCallback(int modelIndex, QObject *object)
 {
     Q_UNUSED(modelIndex);
-    Q_Q(QQuickTreeView);
-
-    if (auto attached = getAttachedObject(object)) {
-        const auto context = qmlContext(object);
-        const int row = context->contextProperty("row").toInt();
-        attached->setView(q);
-        attached->setIsExpanded(q->isExpanded(row));
-        attached->setHasChildren(q->hasChildren(row));
-        attached->setDepth(m_proxyModel.depthAtRow(row));
-    }
+    updateAttachedProperties(object);
 }
 
 void QQuickTreeViewPrivate::itemReusedCallback(int modelIndex, QObject *object)
 {
     Q_UNUSED(modelIndex);
-    Q_Q(QQuickTreeView);
+    updateAttachedProperties(object);
+}
 
-    if (auto attached = getAttachedObject(object)) {
-        const auto context = qmlContext(object);
-        const int row = context->contextProperty("row").toInt();
-        attached->setIsExpanded(q->isExpanded(row));
-        attached->setHasChildren(q->hasChildren(row));
-        attached->setDepth(m_proxyModel.depthAtRow(row));
-    }
+void QQuickTreeViewPrivate::updateAttachedProperties(QObject *object)
+{
+    Q_Q(QQuickTreeView);
+    auto attached = getAttachedObject(object);
+    if (!attached)
+        return;
+
+    const auto context = qmlContext(object);
+    const int row = context->contextProperty("row").toInt();
+    attached->setView(q);
+    attached->setIsExpanded(q->isExpanded(row));
+    attached->setHasChildren(q->hasChildren(row));
+    attached->setDepth(m_proxyModel.depthAtRow(row));
 }
 
 void QQuickTreeViewPrivate::updatePolish()
@@ -614,6 +629,8 @@ QQuickTreeView::QQuickTreeView(QQuickItem *parent)
     // QQuickTableView will only ever see the proxy model
     const auto proxy = QVariant::fromValue(std::addressof(d->m_proxyModel));
     d->QQuickTableViewPrivate::setModelImpl(proxy);
+    QObjectPrivate::connect(&d->m_proxyModel, &QAbstractItemModel::dataChanged,
+                            d, &QQuickTreeViewPrivate::dataChangedCallback);
 }
 
 QQuickTreeView::~QQuickTreeView()

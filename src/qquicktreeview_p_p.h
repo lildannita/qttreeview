@@ -58,8 +58,11 @@ public:
     void moveCurrentViewIndex(int directionX, int directionY);
     QQuickTreeViewAttached *getAttachedObject(const QObject *object) const;
 
+    void dataChangedCallback(const QModelIndex &topLeft,
+                             const QModelIndex &bottomRight, const QVector<int> &roles);
     void initItemCallback(int modelIndex, QObject *object);
     void itemReusedCallback(int modelIndex, QObject *object);
+    void updateAttachedProperties(QObject *object);
 
     void checkForPropertyChanges();
     void updatePolish() override;
