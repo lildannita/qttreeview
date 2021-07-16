@@ -658,7 +658,9 @@ void QQuickTreeModelAdaptor::modelLayoutChanged(const QList<QPersistentModelInde
     if (parents.isEmpty()) {
         m_items.clear();
         showModelTopLevelItems(false /*doInsertRows*/);
-        emit dataChanged(index(0, m_column), index(m_items.count() - 1, m_column));
+        const QModelIndex &mi = m_model->index(0, 0);
+        const int columnCount = m_model->columnCount(mi);
+        emit dataChanged(index(0, 0), index(m_items.count() - 1, columnCount - 1));
     }
 
     for (const QPersistentModelIndex &pmi : parents) {
@@ -668,10 +670,11 @@ void QQuickTreeModelAdaptor::modelLayoutChanged(const QList<QPersistentModelInde
                 int rowCount = m_model->rowCount(pmi);
                 if (rowCount > 0) {
                     const QModelIndex &lmi = m_model->index(rowCount - 1, 0, pmi);
-                    int lastRow = lastChildIndex(lmi);
+                    const int lastRow = lastChildIndex(lmi);
+                    const int columnCount = m_model->columnCount(lmi);
                     removeVisibleRows(row + 1, lastRow, false /*doRemoveRows*/);
                     showModelChildItems(m_items.at(row), 0, rowCount - 1, false /*doInsertRows*/);
-                    emit dataChanged(index(row + 1, m_column), index(lastRow, m_column));
+                    emit dataChanged(index(row + 1, 0), index(lastRow, columnCount - 1));
                 }
             }
         }
