@@ -128,3 +128,24 @@ QModelIndex TestModel::parent(const QModelIndex &index) const
         return QModelIndex();
     return createIndex(parentItem->row(), 0, parentItem);
 }
+
+bool TestModel::insertRows(int position, int rows, const QModelIndex &parent)
+{
+    if (!parent.isValid()) {
+        qWarning() << "Cannot insert rows on an invalid parent!";
+        return false;
+    }
+
+    beginInsertRows(parent, position, position + rows - 1);
+    TreeItem *parentItem = treeItem(parent);
+
+    for (int row = 0; row < rows; ++row) {
+        auto newChildItem = new TreeItem(parentItem);
+        for (int col = 0; col < m_columnCount; ++col)
+            newChildItem->m_entries << QVariant(QString("%1, %2 (inserted)").arg(position + row).arg(col));
+        parentItem->m_childItems.insert(position + row, newChildItem);
+    }
+
+    endInsertRows();
+    return true;
+}

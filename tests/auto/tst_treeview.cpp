@@ -79,6 +79,7 @@ private slots:
     void updatedModifiedModel();
     void keypressOverload();
     void invalidModelIndex();
+    void insertRows();
 };
 
 QQuickView *tst_treeview::createView(const QString &filename)
@@ -279,6 +280,36 @@ void tst_treeview::invalidModelIndex()
     QMetaObject::invokeMethod(treeView, "itemAtModelIndex", Q_ARG(QModelIndex, QModelIndex()));
     QMetaObject::invokeMethod(treeView, "mapToModel", Q_ARG(QModelIndex, QModelIndex()));
     QMetaObject::invokeMethod(treeView, "mapFromModel", Q_ARG(QModelIndex, QModelIndex()));
+}
+
+void tst_treeview::insertRows()
+{
+    // Check that if we add new rows to the model, TreeView gets updated
+    // to contain the new expected number of rows (flattened to a list)
+    LOAD_TREEVIEW("editabletreeview.qml");
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+
+    QCOMPARE(treeView->rows(), 5);
+
+    const QModelIndex rootNode = model->index(0, 0, QModelIndex());
+    model->insertRows(0, 2, rootNode);
+    WAIT_UNTIL_POLISHED;
+
+    QCOMPARE(treeView->rows(), 7);
+    auto childItem1 = treeViewPrivate->loadedTableItem(QPoint(0, 1))->item;
+    QCOMPARE(childItem1->property("text").toString(), "0, 0 (inserted)");
+    auto childItem2 = treeViewPrivate->loadedTableItem(QPoint(0, 2))->item;
+    QCOMPARE(childItem2->property("text").toString(), "1, 0 (inserted)");
+    auto childItem3 = treeViewPrivate->loadedTableItem(QPoint(0, 3))->item;
+    QCOMPARE(childItem3->property("text").toString(), "0, 0");
+
+    const QModelIndex indexOfInsertedChild = model->index(1, 0, rootNode);
+    model->insertRows(0, 2, indexOfInsertedChild);
+    QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, 2));
+    WAIT_UNTIL_POLISHED;
+
+    QCOMPARE(treeView->rows(), 9);
 }
 
 QTEST_MAIN(tst_treeview)

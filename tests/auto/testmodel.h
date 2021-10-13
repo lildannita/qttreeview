@@ -67,6 +67,8 @@ public:
     QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const override;
     QModelIndex parent(const QModelIndex &index) const override;
 
+    bool insertRows(int position, int rows, const QModelIndex &parent) override;
+
 private:
     QScopedPointer<TreeItem> m_rootItem;
     int m_columnCount = 2;
