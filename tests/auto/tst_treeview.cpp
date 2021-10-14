@@ -73,6 +73,7 @@ class tst_treeview : public QObject
 private slots:
     void showTreeView();
     void expandAndCollapseRoot();
+    void expandAndCollapseChildren();
     void attachedPropertiesRoot();
     void attachedPropertiesChildren();
     void emptyModel();
@@ -114,6 +115,56 @@ void tst_treeview::expandAndCollapseRoot()
     WAIT_UNTIL_POLISHED;
     // Check that the view only has one row loaded again (the root of the tree)
     QCOMPARE(treeViewPrivate->loadedRows.count(), 1);
+}
+
+void tst_treeview::expandAndCollapseChildren()
+{
+    // Check that we can expand and collapse children, and that
+    // the tree ends up with the expected rows
+    LOAD_TREEVIEW("editabletreeview.qml");
+
+    const int childCount = 4;
+
+    // Expand the last child of a parent recursively four times
+    for (int level = 0; level < 4; ++level) {
+        const int nodeToExpand = level * childCount;
+        const int firstChildRow = nodeToExpand + 1; // (+ 1 for the root)
+        const int lastChildRow = firstChildRow + 4;
+        QMetaObject::invokeMethod(treeView, "expand", Q_ARG(int, nodeToExpand));
+        WAIT_UNTIL_POLISHED;
+        QCOMPARE(treeView->rows(), lastChildRow);
+
+        auto childItem1 = treeViewPrivate->loadedTableItem(QPoint(0, firstChildRow))->item;
+        QCOMPARE(childItem1->property("text").toString(), "0, 0");
+        auto childItem2 = treeViewPrivate->loadedTableItem(QPoint(0, firstChildRow + 1))->item;
+        QCOMPARE(childItem2->property("text").toString(), "1, 0");
+        auto childItem3 = treeViewPrivate->loadedTableItem(QPoint(0, firstChildRow + 2))->item;
+        QCOMPARE(childItem3->property("text").toString(), "2, 0");
+    }
+
+    // Collapse down from level 2 (deliberatly not mirroring the expansion by
+    // instead collapsing both level 3 and 4 in one go)
+    for (int level = 2; level > 0; --level) {
+        const int nodeToCollapse = level * childCount;
+        const int firstChildRow = nodeToCollapse - childCount + 1;
+        const int lastChildRow = nodeToCollapse + 1; // (+ 1 for the root)
+
+        QMetaObject::invokeMethod(treeView, "collapse", Q_ARG(int, nodeToCollapse));
+        WAIT_UNTIL_POLISHED;
+        QCOMPARE(treeView->rows(), lastChildRow);
+
+        auto childItem1 = treeViewPrivate->loadedTableItem(QPoint(0, firstChildRow))->item;
+        QCOMPARE(childItem1->property("text").toString(), "0, 0");
+        auto childItem2 = treeViewPrivate->loadedTableItem(QPoint(0, firstChildRow + 1))->item;
+        QCOMPARE(childItem2->property("text").toString(), "1, 0");
+        auto childItem3 = treeViewPrivate->loadedTableItem(QPoint(0, firstChildRow + 2))->item;
+        QCOMPARE(childItem3->property("text").toString(), "2, 0");
+    }
+
+    // Collapse the root
+    QMetaObject::invokeMethod(treeView, "collapse", Q_ARG(int, 0));
+    WAIT_UNTIL_POLISHED;
+    QCOMPARE(treeView->rows(), 1);
 }
 
 void tst_treeview::attachedPropertiesRoot()
