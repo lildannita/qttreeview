@@ -505,13 +505,21 @@ void QQuickTreeViewPrivate::dataChangedCallback(
 
 void QQuickTreeViewPrivate::initItemCallback(int modelIndex, QObject *object)
 {
+#if QT_VERSION < QT_VERSION_CHECK(6, 3, 0)
     Q_UNUSED(modelIndex);
+#else
+    QQuickTableViewPrivate::initItemCallback(modelIndex, object);
+#endif
     updateAttachedProperties(object);
 }
 
 void QQuickTreeViewPrivate::itemReusedCallback(int modelIndex, QObject *object)
 {
+#if QT_VERSION < QT_VERSION_CHECK(6, 3, 0)
     Q_UNUSED(modelIndex);
+#else
+    QQuickTableViewPrivate::itemReusedCallback(modelIndex, object);
+#endif
     updateAttachedProperties(object);
 }
 

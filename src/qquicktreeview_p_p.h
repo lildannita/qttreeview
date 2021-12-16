@@ -59,8 +59,15 @@ public:
 
     void dataChangedCallback(const QModelIndex &topLeft,
                              const QModelIndex &bottomRight, const QVector<int> &roles);
+
+#if QT_VERSION < QT_VERSION_CHECK(6, 3, 0)
     void initItemCallback(int modelIndex, QObject *object);
     void itemReusedCallback(int modelIndex, QObject *object);
+#else
+    void initItemCallback(int modelIndex, QObject *object) override;
+    void itemReusedCallback(int modelIndex, QObject *object) override;
+#endif
+
     void updateAttachedProperties(QObject *object);
 
     void checkForPropertyChanges();
