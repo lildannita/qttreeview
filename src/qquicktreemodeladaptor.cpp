@@ -655,16 +655,25 @@ void QQuickTreeModelAdaptor::modelLayoutAboutToBeChanged(const QList<QPersistent
 void QQuickTreeModelAdaptor::modelLayoutChanged(const QList<QPersistentModelIndex> &parents, QAbstractItemModel::LayoutChangeHint hint)
 {
     Q_UNUSED(hint)
+
     if (parents.isEmpty()) {
+        emit layoutAboutToBeChanged();
         m_items.clear();
         showModelTopLevelItems(false /*doInsertRows*/);
         const QModelIndex &mi = m_model->index(0, 0);
         const int columnCount = m_model->columnCount(mi);
         emit dataChanged(index(0, 0), index(m_items.count() - 1, columnCount - 1));
+        emit layoutChanged();
+        return;
     }
 
+    bool shouldEmitLayoutChanged = false;
     for (const QPersistentModelIndex &pmi : parents) {
         if (m_expandedItems.contains(pmi)) {
+            if (!shouldEmitLayoutChanged) {
+                shouldEmitLayoutChanged = true;
+                emit layoutAboutToBeChanged();
+            }
             int row = itemIndex(pmi);
             if (row != -1) {
                 int rowCount = m_model->rowCount(pmi);
@@ -679,6 +688,10 @@ void QQuickTreeModelAdaptor::modelLayoutChanged(const QList<QPersistentModelInde
             }
         }
     }
+
+    if (shouldEmitLayoutChanged)
+        emit layoutChanged();
+
     ASSERT_CONSISTENCY();
 }
 
