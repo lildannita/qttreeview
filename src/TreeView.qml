@@ -49,11 +49,11 @@ TreeViewTemplate {
     styleHints.backgroundOdd: "transparent"
     styleHints.foregroundEven: "black"
     styleHints.backgroundEven: "transparent"
-    styleHints.foregroundCurrent: navigationMode === TreeView.List ? "white" : "black"
-    styleHints.backgroundCurrent: navigationMode === TreeView.List ? "#005fe5" : "transparent"
+    styleHints.foregroundCurrent: navigationMode === TreeViewTemplate.List ? "white" : "black"
+    styleHints.backgroundCurrent: navigationMode === TreeViewTemplate.List ? "#005fe5" : "transparent"
     styleHints.foregroundHovered: "transparent"
     styleHints.backgroundHovered: "transparent"
-    styleHints.overlay:  navigationMode === TreeView.Table ? Qt.rgba(0, 0, 0, 0.5) : "transparent"
+    styleHints.overlay:  navigationMode === TreeViewTemplate.Table ? Qt.rgba(0, 0, 0, 0.5) : "transparent"
     styleHints.overlayHovered: "transparent"
     styleHints.indicator: "black"
     styleHints.indicatorHovered: "transparent"
@@ -74,7 +74,7 @@ TreeViewTemplate {
 
         function bgColor(column, row) {
             if (row === d.hoverIndex.row
-                    && (column === d.hoverIndex.column || navigationMode === TreeView.List)
+                    && (column === d.hoverIndex.column || navigationMode === TreeViewTemplate.List)
                     && styleHints.backgroundHovered.a > 0)
                 return styleHints.backgroundHovered
             else if (row === currentIndex.row)
@@ -87,7 +87,7 @@ TreeViewTemplate {
 
         function fgColor(column, row) {
             if (row === d.hoverIndex.row
-                    && (column === d.hoverIndex.column || navigationMode === TreeView.List)
+                    && (column === d.hoverIndex.column || navigationMode === TreeViewTemplate.List)
                     && styleHints.foregroundHovered.a > 0)
                 return styleHints.foregroundHovered
             else if (row === currentIndex.row)
@@ -100,7 +100,7 @@ TreeViewTemplate {
 
         function indicatorColor(column, row) {
             if (row === d.hoverIndex.row
-                    && (column === d.hoverIndex.column || navigationMode === TreeView.List)
+                    && (column === d.hoverIndex.column || navigationMode === TreeViewTemplate.List)
                     && styleHints.indicatorHovered.a > 0)
                 return styleHints.indicatorHovered
             else if (row === currentIndex.row)
@@ -111,7 +111,7 @@ TreeViewTemplate {
 
         function overlayColor() {
             if (d.hoverIndex.row === currentIndex.row
-                    && (d.hoverIndex.column === currentIndex.column || navigationMode === TreeView.List)
+                    && (d.hoverIndex.column === currentIndex.column || navigationMode === TreeViewTemplate.List)
                     && styleHints.overlayHovered.a > 0)
                 return styleHints.overlayHovered
             else
@@ -131,10 +131,10 @@ TreeViewTemplate {
                 implicitHeight: Math.max(indicator.height, treeNodeLabel.height)
                 color: d.bgColor(column, row)
 
-                property TreeView view: TreeView.view
-                property bool hasChildren: TreeView.hasChildren
-                property bool isExpanded: TreeView.isExpanded
-                property int depth: TreeView.depth
+                property TreeViewTemplate view: TreeViewTemplate.view
+                property bool hasChildren: TreeViewTemplate.hasChildren
+                property bool isExpanded: TreeViewTemplate.isExpanded
+                property int depth: TreeViewTemplate.depth
 
                 Text {
                     id: indicator

@@ -32,7 +32,7 @@
 
 import QtQuick 2.15
 import QtQuick.Window 2.15
-import QtQuick.TreeView 2.15
+import QtQuick.TreeView 2.15 as QtMarketplace
 import TestModel 1.0
 
 Item {
@@ -41,7 +41,7 @@ Item {
 
     property alias treeView: treeView
 
-    TreeView {
+    QtMarketplace.TreeView {
         id: treeView
         anchors.fill:parent
         anchors.margins: 10

@@ -17,6 +17,27 @@ Provides  a  tree  view to  display  data  from  a  QAbstractItemModel.
 below Qt 6.2, you need to do "git checkout 6.1" before building.
 
 ## Documentation
+
+#### Important changes as of Qt 6.3
+As of Qt 6.3, a TreeView is also available as an integral part of Qt Quick. That
+version is based on the implementation found in this repository, but the API has been
+refined and will in some cases differ. The biggest change is that the styling API
+is moved out of TreeView and into the delegate. This is done in collaboration with
+Qt Quick Controls, which offers a new customizable control, TreeViewDelegate, that
+renders the tree using the application style.
+
+This means that if you use the TreeView in this module with Qt 6.3 (or above), you
+should import it into a namespace to avoid any name clashes with the version in Qt Quick.
+E.g "import QtQuick.TreeView as QtMarketplace" and then do "QtMarketplace.TreeView { ... }"
+
+If possible, we recommend that you use the TreeView in Qt Quick if you can,
+since any new features will most likely only go into that version.
+
+**note**: A short-coming with the TreeView in Qt Quick (Qt 6.3) compared to the version
+in this repository, is that it has no support for manipulating currentIndex (that is,
+selecting and moving the current index using the mouse or the keyboard). But this is
+expected to be available in later versions of Qt.
+
 #### int  currentIndex
 This property holds the view index that has been selected as current. Selecting an index to be current is done by either using the arrow keys, clicking on a row (or a cell) with the mouse, or assign *currentIndex* a value explicitly.
 

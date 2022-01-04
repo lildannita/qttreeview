@@ -35,7 +35,7 @@ import QtQuick.Controls 2.15
 import QtQuick.Window 2.1
 import QtQuick.Layouts 1.14
 
-import QtQuick.TreeView 2.15
+import QtQuick.TreeView 2.15 as QtMarketplace
 
 Window {
     id: root
@@ -71,14 +71,14 @@ Window {
         anchors.margins: 20
         border.width: 1
 
-        TreeView {
+        QtMarketplace.TreeView {
             id: treeView
             anchors.fill:parent
             anchors.margins: 1
             model: fileSystemModel
             clip: true
             focus: true
-            navigationMode: navigationModeBox.checked ? TreeView.Table : TreeView.List
+            navigationMode: navigationModeBox.checked ? QtMarketplace.TreeView.Table : QtMarketplace.TreeView.List
 
             states: State {
                 when: plainModeBox.checked == false
@@ -98,7 +98,7 @@ Window {
                     styleHints.indicator: styleHints.backgroundCurrent
                     styleHints.indicatorCurrent: styleHints.foregroundCurrent
                     styleHints.indicatorHovered: styleHints.foregroundCurrent
-                    styleHints.overlay: navigationMode === TreeView.Table ? Qt.rgba(1, 1, 1) : "transparent"
+                    styleHints.overlay: navigationMode === QtMarketplace.TreeView.Table ? Qt.rgba(1, 1, 1) : "transparent"
                 }
             }
 

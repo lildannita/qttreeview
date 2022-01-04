@@ -55,7 +55,7 @@ Window {
             model: fileSystemModel
             clip: true
             focus: true
-            navigationMode: TreeView.List
+            navigationMode: CustomTreeView.List
 
             // Install pointer handlers to override the
             // default actions taken upon mouse press
