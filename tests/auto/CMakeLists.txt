@@ -39,4 +39,7 @@ set_target_properties(tst_treeview PROPERTIES
     QT_QML_MODULE_URI TestModel
 )
 
-qt6_qml_type_registration(tst_treeview)
+qt6_add_qml_module(tst_treeview
+    URI TestModel
+    VERSION 1.0
+)
