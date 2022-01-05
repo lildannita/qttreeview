@@ -41,9 +41,8 @@ QT_BEGIN_NAMESPACE
 
 class QQuickTreeViewPrivate : public QQuickTableViewPrivate
 {
-    Q_DECLARE_PUBLIC(QQuickTreeView)
-
 public:
+    Q_DECLARE_PUBLIC(QQuickTreeView)
     QQuickTreeViewPrivate();
     ~QQuickTreeViewPrivate() override;
 
