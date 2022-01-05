@@ -531,7 +531,7 @@ void QQuickTreeViewPrivate::updateAttachedProperties(QObject *object)
         return;
 
     const auto context = qmlContext(object);
-    const int row = context->contextProperty("row").toInt();
+    const int row = context->contextProperty(QStringLiteral("row")).toInt();
     attached->setView(q);
     attached->setIsExpanded(q->isExpanded(row));
     attached->setHasChildren(q->hasChildren(row));

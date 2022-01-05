@@ -918,7 +918,7 @@ void QQuickTreeModelAdaptor::dump() const
         bool hasChildren = m_model->hasChildren(item.index);
         int children = m_model->rowCount(item.index);
         qInfo().noquote().nospace()
-                << QString("%1 ").arg(i, countWidth) << QString(4 * item.depth, QChar::fromLatin1('.'))
+                << QStringLiteral("%1 ").arg(i, countWidth) << QString(4 * item.depth, QChar::fromLatin1('.'))
                 << QLatin1String(!hasChildren ? ".. " : item.expanded ? " v " : " > ")
                 << item.index << children;
     }
