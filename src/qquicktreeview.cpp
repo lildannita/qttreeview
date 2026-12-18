@@ -752,7 +752,7 @@ int QQuickTreeView::rowAtY(int y, bool includeSpacing)
     // (copy from qquicktableview in Qt6)
     Q_D(const QQuickTreeView);
 
-    if (!boundingRect().contains(QPointF(x(), y)))
+    if (!boundingRect().contains(QPointF(0, y)))
         return -1;
 
     const qreal vSpace = d->cellSpacing.height();
@@ -790,7 +790,7 @@ int QQuickTreeView::columnAtX(int x, bool includeSpacing)
     // (copy from qquicktableview in Qt6)
     Q_D(const QQuickTreeView);
 
-    if (!boundingRect().contains(QPointF(x, y())))
+    if (!boundingRect().contains(QPointF(x, 0)))
         return -1;
 
     const qreal hSpace = d->cellSpacing.width();
